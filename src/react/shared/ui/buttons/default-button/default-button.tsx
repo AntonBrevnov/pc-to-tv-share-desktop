@@ -3,12 +3,10 @@ import classNames from 'classnames';
 import { forwardRef } from 'react';
 import styles from './default-button.module.scss';
 
-type ButtonVariant = 'primary' | 'secondary';
 type ButtonType = 'button' | 'submit' | 'reset';
 
 interface DefaultButtonProps {
   className?: string;
-  variant?: ButtonVariant;
   type?: ButtonType;
   isDisabled?: boolean;
   text: string;
@@ -18,18 +16,19 @@ interface DefaultButtonProps {
 }
 
 export const DefaultButton = forwardRef<HTMLButtonElement, DefaultButtonProps>(
-  (
-    { className, variant = 'primary', type, isDisabled = false, text, left, right, onClick },
-    ref,
-  ) => {
-    const buttonClass = classNames(styles.button, styles[`button--${variant}`], className);
-
+  ({ className, type, isDisabled = false, text, left, right, onClick }, ref) => {
     return (
-      <button ref={ref} type={type} className={buttonClass} disabled={isDisabled} onClick={onClick}>
-        <span className={styles.button__content}>
-          {left && <span className={styles.button__icon}>{left}</span>}
+      <button
+        ref={ref}
+        type={type}
+        className={classNames(styles.button, className)}
+        disabled={isDisabled}
+        onClick={onClick}
+      >
+        <span className={styles.buttonContent}>
+          {left && <span className={styles.buttonIcon}>{left}</span>}
           {text}
-          {right && <span className={styles.button__icon}>{right}</span>}
+          {right && <span className={styles.buttonIcon}>{right}</span>}
         </span>
       </button>
     );

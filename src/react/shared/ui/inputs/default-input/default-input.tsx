@@ -15,12 +15,10 @@ export const DefaultInput = forwardRef<HTMLInputElement, DefaultInputProps>(
   ({ className, isDisabled = false, hasError = false, leftIcon, rightIcon, ...props }, ref) => {
     const inputClass = classNames(
       styles.input,
-      {
-        [styles['input--disabled']]: isDisabled,
-        [styles['input--error']]: hasError,
-        [styles['input--with-left-icon']]: !!leftIcon,
-        [styles['input--with-right-icon']]: !!rightIcon,
-      },
+      isDisabled && styles.inputDisabled,
+      hasError && styles.inputError,
+      !!leftIcon && styles.inputWithLeftIcon,
+      !!rightIcon && styles.inputWithRightIcon,
       className,
     );
 
