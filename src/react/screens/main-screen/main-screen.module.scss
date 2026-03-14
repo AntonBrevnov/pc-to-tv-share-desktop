@@ -1,0 +1,16 @@
+.root {
+    background-color: var(--color-bg-tertiary);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px
+}
+
+.title {
+    @include heading4;
+    color: var(--color-text-primary);
+    margin-bottom: 24px;
+}

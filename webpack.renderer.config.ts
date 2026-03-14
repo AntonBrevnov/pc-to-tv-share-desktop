@@ -1,8 +1,6 @@
-import path from 'path';
-
-import Dotenv from 'dotenv-webpack';
 import type { Configuration } from 'webpack';
-
+import Dotenv from 'dotenv-webpack';
+import path from 'path';
 import { plugins } from './webpack.plugins';
 import { rules } from './webpack.rules';
 
@@ -14,6 +12,7 @@ rules.push({
       loader: 'css-loader',
       options: {
         modules: {
+          namedExport: false,
           localIdentName: '[name]__[local]_[hash:base64:5]',
         },
       },
@@ -22,9 +21,7 @@ rules.push({
       loader: 'sass-loader',
       options: {
         additionalData: `
-          @import "${path.join(__dirname, 'src/react-app/assets/styles/_variables.scss')}";
-          @import "${path.join(__dirname, 'src/react-app/assets/styles/_mixins.scss')}";
-          @import "${path.join(__dirname, 'src/react-app/assets/styles/_typography.scss')}";
+          @use "@/shared/styles/main.scss" as *;
         `,
       },
     },
@@ -39,7 +36,7 @@ export const rendererConfig: Configuration = {
   resolve: {
     extensions: ['.js', '.ts', '.jsx', '.tsx', '.css', '.scss'],
     alias: {
-      '@': path.resolve(__dirname, 'src/react-app/'),
+      '@': path.resolve(__dirname, 'src/react/'),
     },
   },
 };

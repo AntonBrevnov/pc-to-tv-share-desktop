@@ -1,0 +1,71 @@
+.inputWrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    background-color: var(--color-bg-tertiary);
+    border-radius: 4px;
+}
+
+.input {
+    @include body2;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 20px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    transition: all 0.2s ease;
+    outline: none;
+
+    &:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px var(--color-primary-light);
+    }
+
+    &:hover:not(:disabled) {
+        border-color: var(--color-primary-hover);
+    }
+
+    &--disabled {
+        background-color: var(--color-background-disabled);
+        color: var(--color-text-disabled);
+        cursor: not-allowed;
+    }
+
+    &--error {
+        border-color: var(--color-error);
+
+        &:focus {
+            box-shadow: 0 0 0 3px var(--color-error-light);
+        }
+    }
+
+    &--with-left-icon {
+        padding-left: 36px;
+    }
+
+    &--with-right-icon {
+        padding-right: 36px;
+    }
+}
+
+.leftIcon,
+.rightIcon {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+    pointer-events: none;
+}
+
+.leftIcon {
+    left: 10px;
+}
+
+.rightIcon {
+    right: 10px;
+}
