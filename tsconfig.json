@@ -15,7 +15,7 @@
     "paths": {
       "*": ["node_modules/*"],
       "~/*": ["./src/electron/*"],
-      "@/*": ["./src/react-app/*"]
+      "@/*": ["./src/react/*"]
     }
   },
   "include": ["src/**/*", "declarations.d.ts"]
