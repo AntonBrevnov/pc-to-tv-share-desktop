@@ -10,7 +10,7 @@ export const ToastProvider: FC<ToastProviderProps> = ({ children }) => {
   return (
     <>
       {children}
-      <ToastContainer position="bottom-left" autoClose={3000} />
+      <ToastContainer position="bottom-right" autoClose={2000} />
     </>
   );
 };

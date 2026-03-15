@@ -1,7 +1,7 @@
-import { BrowserWindow, app } from 'electron';
+import { BrowserWindow, app, desktopCapturer, session } from 'electron';
 
-import { initServer } from './server';
 import { Server } from 'socket.io';
+import { initServer } from './server';
 
 declare const MAIN_WINDOW_WEBPACK_ENTRY: string;
 declare const MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
@@ -24,11 +24,30 @@ function createWindow() {
   });
 
   mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
+
+  mainWindow.webContents.session.webRequest.onHeadersReceived((details, callback) => {
+    callback({
+      responseHeaders: {
+        ...details.responseHeaders,
+        'Content-Security-Policy': ["default-src 'self' 'unsafe-inline' 'unsafe-eval' data: ws: http:"],
+      },
+    });
+  });
 }
 
 function initApplication() {
-  createWindow();
   server = initServer();
+  
+  createWindow();
+  
+  session.defaultSession.setDisplayMediaRequestHandler(
+    (_, callback) => {
+      desktopCapturer.getSources({ types: ['screen', 'window'] }).then(sources => {
+        callback({ video: sources[0], audio: 'loopback' });
+      });
+    },
+    { useSystemPicker: true },
+  );
 }
 
 function closeApp() {

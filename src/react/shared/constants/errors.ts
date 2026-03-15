@@ -14,5 +14,8 @@ export const ERRORS = {
     `Значение не соответствует формату поля. Валидный формат: ${validPattern}`,
 
   connectionError: (reason: string) => `Не удалось подключиться к серверу: ${reason}`,
+
+  startStreamingError: (reason: string) => `Не удалось запустить трансляцию: ${reason}`,
+  stopStreamingError: (reason: string) => `Не удалось остановить трансляцию: ${reason}`,
 };
 
