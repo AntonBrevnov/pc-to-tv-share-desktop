@@ -1,4 +1,5 @@
 import { LOGGER_ENABLED } from "../lib/env";
+
 type LoggerArgumentsType = string | number | object;
 
 export class Logger {
@@ -32,3 +33,6 @@ export class Logger {
     } as const;
   }
 }
+
+export type ScopedLogger = ReturnType<typeof Logger.scope>;
+

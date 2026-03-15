@@ -1,13 +1,17 @@
 import './app.scss';
 
+import { ModalProvider, ToastProvider } from './providers';
+
 import { FC } from 'react';
 import { MainScreen } from './screens';
-import { ModalProvider } from './providers';
 
 export const App: FC = () => {
   return (
-    <ModalProvider>
-      <MainScreen />
-    </ModalProvider>
+    <ToastProvider>
+      <ModalProvider>
+        <MainScreen />
+      </ModalProvider>
+    </ToastProvider>
   );
 };
+

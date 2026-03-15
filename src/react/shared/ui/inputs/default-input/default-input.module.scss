@@ -1,3 +1,25 @@
+.root {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    row-gap: 4px;
+}
+
+.label {
+    @include caption1;
+    color: var(--color-grayscale80);
+}
+
+.caption {
+    @include caption1;
+    margin-top: 4px;
+    color: var(--color-grayscale80);
+}
+
+.captionError {
+    color: var(--color-error);
+}
+
 .inputWrapper {
     position: relative;
     display: inline-flex;

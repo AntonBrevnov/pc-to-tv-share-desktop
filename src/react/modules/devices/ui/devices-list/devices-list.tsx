@@ -1,4 +1,4 @@
-import { DeviceInfo } from '@/shared/types/device';
+import { DeviceInfo } from '@/shared/types/entities/device';
 import { DeviceListItem } from './devices-list-item';
 import { DevicesListEmpty } from './devices-list-empty';
 import { DevicesListHeader } from './devices-list-header';

@@ -1,28 +1,43 @@
 import { Devices, Recorder } from '@/modules';
 
+import { SelectedDevicePopup } from '@/modules/devices';
 import classNames from 'classnames';
 import styles from './main-screen.module.scss';
-import { useState } from 'react';
+import { WebRTC } from '@/shared/services/webrtc';
 
 export const MainScreen = () => {
-  const [selectedDeviceId, setSelectedDeviceId] = useState<string>();
+  const { addDeviceModalRef, openAddDeviceModal, control, onSubmit } = Devices.useAddDeviceForm();
+  const { devices, selectedDeviceId, selectDevice } = Devices.useDeviceStore();
 
-  const { devices, addDevice } = Devices.useGetDevices();
+  const handleRecorderClick = async (isEnabled: boolean) => {
+    if (isEnabled) {
+      return WebRTC.connect();
+    } else {
+      return WebRTC.disconnect();
+    }
+  };
 
-    return (
-      <div className={styles.root}>
-        <div className={styles.section}>
-          <Devices.DevicesList
-            devices={devices}
-            selectedDeviceId={selectedDeviceId}
-            onDeviceClick={setSelectedDeviceId}
-            onAddButtonClick={addDevice}
-          />
-        </div>
-
-        <div className={classNames(styles.recorderSection, styles.section)}>
-          <Recorder.RecorderButtonTrigger isDisabled={!selectedDeviceId} onClick={() => {}} />
-        </div>
+  return (
+    <div className={styles.root}>
+      <div className={styles.section}>
+        <Devices.DevicesList
+          devices={devices}
+          selectedDeviceId={selectedDeviceId}
+          onDeviceClick={selectDevice}
+          onAddButtonClick={openAddDeviceModal}
+        />
       </div>
-    );
-}
+
+      <div className={classNames(styles.recorderSection, styles.section)}>
+        <SelectedDevicePopup />
+        <Recorder.RecorderButtonTrigger
+          isDisabled={!selectedDeviceId}
+          onClick={handleRecorderClick}
+        />
+      </div>
+
+      <Devices.AddDeviceModal ref={addDeviceModalRef} control={control} onSubmit={onSubmit} />
+    </div>
+  );
+};
+
