@@ -1,7 +1,7 @@
-import { DeviceInfo } from '@/shared/types/device';
+import { DeviceInfo } from '@/shared/types/entities/device';
 import { FC } from 'react';
-import styles from './devices-list-item.module.scss';
 import classNames from 'classnames';
+import styles from './devices-list-item.module.scss';
 
 interface DeviceListItemProps {
   isSelected?: boolean;
@@ -25,7 +25,7 @@ export const DeviceListItem: FC<DeviceListItemProps> = ({
       <div>
         <div className={styles.title}>{device.name}</div>
         <div className={styles.subtitle}>
-          {device.ipAddress}:{device.port}
+          {device.ip}:{device.port}
         </div>
       </div>
     </li>

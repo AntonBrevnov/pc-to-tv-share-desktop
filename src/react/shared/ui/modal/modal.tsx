@@ -1,22 +1,23 @@
 import { ReactNode, forwardRef, useImperativeHandle, useState } from 'react';
 
 import ReactModal from 'react-modal';
-import { modalStyles } from './modal.styles';
+import classNames from 'classnames';
+import styles from './modal.module.scss';
 
 export interface ModalMethods {
-    open(): void;
-    close(): void;
+  open(): void;
+  close(): void;
 }
 
 interface ModalProps {
   className?: string;
   overlayClassName?: string;
   portalClassName?: string;
-  children?: ReactNode[];
+  children?: ReactNode | ReactNode[];
 }
 
 export const Modal = forwardRef<ModalMethods, ModalProps>(
-  ({ className, overlayClassName, portalClassName, children }, ref) => {
+  ({ className, overlayClassName: outerOverlayClassName, portalClassName, children }, ref) => {
     const [isVisible, setIsVisible] = useState(false);
 
     const handleOpen = () => setIsVisible(true);
@@ -27,12 +28,15 @@ export const Modal = forwardRef<ModalMethods, ModalProps>(
       close: handleClose,
     }));
 
+    const modalClassName = classNames(styles.modal, className);
+
+    const overlayClassName = classNames(styles.overlay, outerOverlayClassName);
+
     return (
       <ReactModal
         isOpen={isVisible}
         onRequestClose={handleClose}
-        style={modalStyles}
-        className={className}
+        className={modalClassName}
         overlayClassName={overlayClassName}
         portalClassName={portalClassName}
       >
@@ -43,3 +47,4 @@ export const Modal = forwardRef<ModalMethods, ModalProps>(
 );
 
 Modal.displayName = 'Modal';
+

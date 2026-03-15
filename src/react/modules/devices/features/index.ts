@@ -1,1 +1,2 @@
-export { useGetDevices } from './use-get-devices';
+export { useAddDeviceForm } from './use-add-device-form';
+
