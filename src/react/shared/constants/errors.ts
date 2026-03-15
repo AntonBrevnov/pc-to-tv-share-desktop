@@ -1,6 +1,9 @@
 export const ERRORS = {
   required: 'Поле обязательно',
+
   somethingWentWrong: 'Что-то пошло не так',
+  somethingWentWrongWithReason: (reason: string) => `Что-то пошло не так: ${reason}`,
+
   minString: (value: number) => `Минимальное кол-во символов: ${value}`,
   maxString: (value: number) => `Максимальное кол-во символов: ${value}`,
   minNumber: (value: number) => `Минимальное значение: ${value}`,
@@ -9,5 +12,7 @@ export const ERRORS = {
   maxArray: (value: number) => `Максимальное кол-во элементов: ${value}`,
   invalidPatter: (validPattern: string) =>
     `Значение не соответствует формату поля. Валидный формат: ${validPattern}`,
+
+  connectionError: (reason: string) => `Не удалось подключиться к серверу: ${reason}`,
 };
 

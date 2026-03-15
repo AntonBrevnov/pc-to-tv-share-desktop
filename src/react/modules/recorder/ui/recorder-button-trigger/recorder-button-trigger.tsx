@@ -1,12 +1,12 @@
 import { FC, useState } from 'react';
 
-import styles from './recorder-button-trigger.module.scss';
 import classNames from 'classnames';
+import styles from './recorder-button-trigger.module.scss';
 
 interface RecorderButtonTriggerProps {
   className?: string;
   isDisabled?: boolean;
-  onClick(): void;
+  onClick(isEnabled: boolean): Promise<boolean>;
 }
 
 export const RecorderButtonTrigger: FC<RecorderButtonTriggerProps> = ({
@@ -16,14 +16,23 @@ export const RecorderButtonTrigger: FC<RecorderButtonTriggerProps> = ({
 }) => {
   const [isRecording, setIsRecording] = useState(false);
 
-  const handleClick = () => {
-    onClick();
-    setIsRecording(prev => !prev);
+  const handleClick = async () => {
+    const success = await onClick(!isRecording);
+
+    if (success) {
+      setIsRecording(prev => !prev);
+    }
   };
 
   return (
-    <button className={classNames(styles.root, className)} type="button" disabled={isDisabled} onClick={handleClick}>
+    <button
+      className={classNames(styles.root, className)}
+      type="button"
+      disabled={isDisabled}
+      onClick={handleClick}
+    >
       <span className={styles.text}>{isRecording ? 'ВЫКЛ' : 'ВКЛ'}</span>
     </button>
   );
 };
+

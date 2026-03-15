@@ -1,9 +1,7 @@
-import path from 'path';
-
 import { BytenodeWebpackPlugin } from '@herberttn/bytenode-webpack-plugin';
-import Dotenv from 'dotenv-webpack';
 import type { Configuration } from 'webpack';
-
+import Dotenv from 'dotenv-webpack';
+import path from 'path';
 import { rules } from './webpack.rules';
 
 export const mainConfig: Configuration = {
@@ -21,6 +19,10 @@ export const mainConfig: Configuration = {
     devtoolModuleFilenameTemplate: '[absolute-resource-path]',
   },
   plugins: [new Dotenv(), new BytenodeWebpackPlugin({ compileForElectron: true })],
+  externals: {
+    'utf-8-validate': 'utf-8-validate',
+    bufferutil: 'bufferutil',
+  },
   target: 'electron-main',
   resolve: {
     extensions: ['.js', '.ts', '.jsx', '.tsx', '.css', '.json'],
@@ -29,3 +31,4 @@ export const mainConfig: Configuration = {
     },
   },
 };
+

@@ -1,10 +1,16 @@
 import { BrowserWindow, app } from 'electron';
 
+import { initServer } from './server';
+import { Server } from 'socket.io';
+
 declare const MAIN_WINDOW_WEBPACK_ENTRY: string;
 declare const MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
 
+let mainWindow: BrowserWindow | null = null;
+let server: Server | null = null;
+
 function createWindow() {
-  const mainWindow = new BrowserWindow({
+  mainWindow = new BrowserWindow({
     width: 820,
     height: 640,
     minWidth: 820,
@@ -22,10 +28,12 @@ function createWindow() {
 
 function initApplication() {
   createWindow();
+  server = initServer();
 }
 
 function closeApp() {
   if (BrowserWindow.getAllWindows().length) {
+    server?.close();
     app.quit();
     return;
   }
@@ -34,3 +42,4 @@ function closeApp() {
 app.on('ready', initApplication);
 
 app.on('before-quit', closeApp);
+
