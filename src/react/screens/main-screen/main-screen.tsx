@@ -1,42 +1,38 @@
-import { Devices, Recorder } from '@/modules';
-
-import { SelectedDevicePopup } from '@/modules/devices';
-import classNames from 'classnames';
-import styles from './main-screen.module.scss';
+import { Buttons } from '@/shared/ui';
+import { Streaming } from '@/modules';
 import { WebRTC } from '@/shared/services/webrtc';
+import styles from './main-screen.module.scss';
+import { useState } from 'react';
 
 export const MainScreen = () => {
-  const { addDeviceModalRef, openAddDeviceModal, control, onSubmit } = Devices.useAddDeviceForm();
-  const { devices, selectedDeviceId, selectDevice } = Devices.useDeviceStore();
+  const [isStreamingEnabled, setIsStreamingEnabled] = useState(false);
+  const { videoRef, startStreaming, stopStreaming } = Streaming.useStreaming();
 
-  const handleRecorderClick = async (isEnabled: boolean) => {
-    if (isEnabled) {
-      return WebRTC.connect();
+  const handleStartStreaming = async () => {
+    if (!isStreamingEnabled) {
+      if (WebRTC.connect()) {
+        await startStreaming();
+        setIsStreamingEnabled(true);
+      }
     } else {
-      return WebRTC.disconnect();
+      await stopStreaming();
+      WebRTC.disconnect();
+      setIsStreamingEnabled(false);
     }
   };
 
   return (
     <div className={styles.root}>
       <div className={styles.section}>
-        <Devices.DevicesList
-          devices={devices}
-          selectedDeviceId={selectedDeviceId}
-          onDeviceClick={selectDevice}
-          onAddButtonClick={openAddDeviceModal}
-        />
+        <Streaming.StreamingVideo ref={videoRef} isEnabled={isStreamingEnabled} />
       </div>
 
-      <div className={classNames(styles.recorderSection, styles.section)}>
-        <SelectedDevicePopup />
-        <Recorder.RecorderButtonTrigger
-          isDisabled={!selectedDeviceId}
-          onClick={handleRecorderClick}
+      <div className={styles.section}>
+        <Buttons.DefaultButton
+          text={isStreamingEnabled ? 'Остановить трансляцию' : 'Запустить трансляцию'}
+          onClick={handleStartStreaming}
         />
       </div>
-
-      <Devices.AddDeviceModal ref={addDeviceModalRef} control={control} onSubmit={onSubmit} />
     </div>
   );
 };

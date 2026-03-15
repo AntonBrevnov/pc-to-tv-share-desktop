@@ -12,6 +12,8 @@ export function initServer() {
   });
 
   io.on("connection", (socket) => {
+    console.log(`Client was connected`);
+
     socket.on('offer', data => {
       socket.broadcast.emit('offer', data);
     });
@@ -25,7 +27,9 @@ export function initServer() {
     });
   });
 
-  server.listen(process.env.WS_PORT);
+  server.listen(process.env.WS_PORT, () => {
+    console.log(`Server listening on port: ${process.env.WS_PORT}`);
+  });
 
   return io;
 }

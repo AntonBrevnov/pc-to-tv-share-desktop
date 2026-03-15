@@ -12,8 +12,9 @@ export class WebRTC {
     try {
         const socketUrl = `ws://${WS_IP}:${WS_PORT}`;
 
-        this._socket = io(socketUrl);
-        this._socket.connect();
+        this._socket = io(socketUrl, {
+          transports: ['websocket'],
+        });
 
         this._peerConnection = new RTCPeerConnection({
             iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
@@ -37,7 +38,7 @@ export class WebRTC {
             }
         });
 
-        toast("Client was connected", { type: 'success' });
+        toast("Соединение установлено", { type: 'success' });
 
         return true;
     } catch (error) {
@@ -57,7 +58,7 @@ export class WebRTC {
       this._peerConnection?.close();
       this._peerConnection = null;
 
-      toast("Client was disconnected", { type: 'success' });
+      toast("Соединение разровано", { type: 'success' });
 
       return true;
     } catch (error) {
