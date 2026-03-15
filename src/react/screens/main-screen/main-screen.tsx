@@ -1,22 +1,27 @@
-import { Buttons, Inputs } from '@/shared/ui';
+import { Devices, Recorder } from '@/modules';
 
-import { Recorder } from '@/modules';
-import styles from './main-screen.module.scss';
 import classNames from 'classnames';
+import styles from './main-screen.module.scss';
+import { useState } from 'react';
 
 export const MainScreen = () => {
+  const [selectedDeviceId, setSelectedDeviceId] = useState<string>();
+
+  const { devices, addDevice } = Devices.useGetDevices();
+
     return (
       <div className={styles.root}>
         <div className={styles.section}>
-          <h1 className={styles.title}>Добавьте телевизор</h1>
-          <div className={styles.tvRow}>
-            <Inputs.DefaultInput placeholder='Введите IP телевизора' />
-            <Buttons.DefaultButton text="Добавить" />
-          </div>
+          <Devices.DevicesList
+            devices={devices}
+            selectedDeviceId={selectedDeviceId}
+            onDeviceClick={setSelectedDeviceId}
+            onAddButtonClick={addDevice}
+          />
         </div>
 
         <div className={classNames(styles.recorderSection, styles.section)}>
-          <Recorder.RecorderButtonTrigger onClick={() => {}} />
+          <Recorder.RecorderButtonTrigger isDisabled={!selectedDeviceId} onClick={() => {}} />
         </div>
       </div>
     );
