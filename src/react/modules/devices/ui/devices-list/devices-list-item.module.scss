@@ -1,0 +1,22 @@
+.root {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: var(--color-grayscale30);
+
+    &:not(:last-child) {
+        border-bottom: var(--color-border-primary);
+    }
+}
+
+.title {
+    @include body2;
+    color: var(--color-text-inverse);
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    @include caption1;
+    color: var(--color-text-tertiary);
+}

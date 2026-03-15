@@ -1,18 +1,24 @@
-import { Buttons, Inputs } from '@/shared/ui';
+import { Devices, Recorder } from '@/modules';
 
-import { Recorder } from '@/modules';
-import styles from './main-screen.module.scss';
 import classNames from 'classnames';
+import styles from './main-screen.module.scss';
 
 export const MainScreen = () => {
     return (
       <div className={styles.root}>
         <div className={styles.section}>
-          <h1 className={styles.title}>Добавьте телевизор</h1>
-          <div className={styles.tvRow}>
-            <Inputs.DefaultInput placeholder='Введите IP телевизора' />
-            <Buttons.DefaultButton text="Добавить" />
-          </div>
+          <Devices.DevicesList
+            devices={[
+              {
+                id: '1',
+                name: 'Android TV',
+                ipAddress: '192.168.0.0',
+                port: '27015',
+              },
+            ]}
+            onDeviceClick={() => {}}
+            onAddButtonClick={() => {}}
+          />
         </div>
 
         <div className={classNames(styles.recorderSection, styles.section)}>
