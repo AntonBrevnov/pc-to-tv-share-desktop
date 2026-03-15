@@ -3,11 +3,16 @@
     align-items: center;
     justify-content: space-between;
     padding: 10px;
-    background-color: var(--color-grayscale30);
+    transition: all 0.2s ease;
+    cursor: pointer;
 
     &:not(:last-child) {
-        border-bottom: var(--color-border-primary);
+        border-bottom: 1px solid var(--color-border-primary);
     }
+}
+
+.rootSelected {
+    background-color: var(--color-grayscale30);
 }
 
 .title {

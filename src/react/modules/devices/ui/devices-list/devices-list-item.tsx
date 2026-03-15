@@ -1,6 +1,7 @@
 import { DeviceInfo } from '@/shared/types/device';
 import { FC } from 'react';
 import styles from './devices-list-item.module.scss';
+import classNames from 'classnames';
 
 interface DeviceListItemProps {
   isSelected?: boolean;
@@ -17,8 +18,10 @@ export const DeviceListItem: FC<DeviceListItemProps> = ({
     onClick(device.id);
   };
 
+  const rootClassName = classNames(styles.root, isSelected && styles.rootSelected);
+
   return (
-    <li className={styles.root} onClick={handleClick}>
+    <li className={rootClassName} onClick={handleClick}>
       <div>
         <div className={styles.title}>{device.name}</div>
         <div className={styles.subtitle}>

@@ -7,12 +7,14 @@ import styles from './devices-list.module.scss';
 
 interface DevicesListProps {
   devices: DeviceInfo[];
+  selectedDeviceId?: string;
   onAddButtonClick(): void;
   onDeviceClick(id: string): void;
 }
 
 export const DevicesList: FC<DevicesListProps> = ({
     devices,
+    selectedDeviceId = 'unknown',
     onAddButtonClick,
     onDeviceClick,
 }) => {
@@ -31,7 +33,12 @@ export const DevicesList: FC<DevicesListProps> = ({
 
         <ul className={styles.list}>
           {devices.map(device => (
-            <DeviceListItem key={device.id} device={device} onClick={onDeviceClick} />
+            <DeviceListItem
+              key={device.id}
+              isSelected={device.id === selectedDeviceId}
+              device={device}
+              onClick={onDeviceClick}
+            />
           ))}
         </ul>
       </div>
