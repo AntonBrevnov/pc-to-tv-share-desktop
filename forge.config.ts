@@ -19,9 +19,9 @@ const config: ForgeConfig = {
     {
       name: '@electron-forge/maker-squirrel',
       config: {
-        name: 'pc-to-tv-share',
-        title: 'PCtoTV Share',
-        exe: 'PCtoTV Share.exe',
+        name: 'PCtoTVShare',
+        title: 'PCtoTVShare',
+        exe: 'pc-to-tv-share.exe',
         fixUpPaths: true,
         skipUpdateIcon: true,
       },
