@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "main": ".webpack/main",
   "license": "MIT",
+  "author": {
+    "name": "Anton Brevnov",
+    "email": "anton.brevnov2002@gmail.com"
+  },
+  "description": "PC to TV Share is an application that allows you to transfer picture and sound from PC to Android TV",
   "scripts": {
     "lint": "eslint",
     "lint:fix": "eslint --fix",
