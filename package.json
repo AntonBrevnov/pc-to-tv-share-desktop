@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "main": ".webpack/main",
   "license": "MIT",
+  "author": {
+    "name": "Anton Brevnov",
+    "email": "anton.brevnov2002@gmail.com"
+  },
+  "description": "PC to TV Share is an application that allows you to transfer picture and sound from PC to Android TV",
   "scripts": {
     "lint": "eslint",
     "lint:fix": "eslint --fix",
@@ -31,6 +36,7 @@
     "@types/dotenv-webpack": "^7.0.8",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "@types/react-modal": "^3.16.3",
     "@typescript-eslint/eslint-plugin": "^8.57.0",
     "@typescript-eslint/parser": "^8.57.0",
     "@vercel/webpack-asset-relocator-loader": "^1.10.0",
@@ -60,10 +66,19 @@
     "webpack-cli": "^7.0.0"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.2.2",
     "classnames": "^2.5.1",
     "dayjs": "^1.11.20",
     "electron-squirrel-startup": "^1.0.1",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "react-dom": "^19.2.4",
+    "react-hook-form": "^7.71.2",
+    "react-modal": "^3.16.3",
+    "react-toastify": "^11.0.5",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3",
+    "uuid": "^13.0.0",
+    "zod": "^4.3.6",
+    "zustand": "^5.0.11"
   }
 }
