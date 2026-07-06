@@ -5,19 +5,36 @@ import { useRef } from 'react';
 
 export const useStreaming = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
 
   const startStreaming = async () => {
     try {
-       const stream = await navigator.mediaDevices.getDisplayMedia({
-         video: true,
-         audio: true,
+       streamRef.current = await navigator.mediaDevices.getDisplayMedia({
+         video: {
+           frameRate: {
+             ideal: 60,
+             max: 60,
+           },
+           width: {
+             ideal: 3840,
+           },
+           height: {
+             ideal: 2160,
+           },
+         },
+         audio: {
+           echoCancellation: false,
+           noiseSuppression: false,
+           autoGainControl: false,
+           channelCount: 2,
+         },
        });
 
       if (videoRef.current) {
-        videoRef.current.srcObject = stream;
+        videoRef.current.srcObject = streamRef.current;
       }
 
-      if (await WebRTC.send(stream)) {
+      if (await WebRTC.send(streamRef.current)) {
         toast('Трансляция запущена', { type: 'info' });
       }
     } catch (error) {
@@ -30,6 +47,11 @@ export const useStreaming = () => {
     try {
       if (videoRef.current) {
         videoRef.current.srcObject = null;
+      }
+
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach(track => track.stop());
+        streamRef.current = null;
       }
 
       toast('Трансляция остановлена', { type: 'info' });
