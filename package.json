@@ -9,18 +9,14 @@
   },
   "description": "PC to TV Share is an application that allows you to transfer picture and sound from PC to Android TV",
   "scripts": {
+    "start": "electron-forge start",
+    "build": "electron-forge package",
+    "dist": "yarn build && electron-builder --prepackaged out/pc-to-tv-share-win32-x64",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "prettier:check": "prettier --check './src/**/*.{js,jsx,ts,tsx}'",
     "prettier:write": "prettier --write './src/**/*.{js,jsx,ts,tsx}'",
-    "type-check": "tsc --pretty --noEmit",
-    "start": "electron-forge start",
-    "package": "electron-forge package",
-    "make": "electron-forge make",
-    "publish": "electron-forge publish",
-    "make:win:x64": "electron-forge make --platform=win32 --arch=x64",
-    "package:win:x64": "electron-forge package --platform=win32 --arch=x64",
-    "make:win:ia32": "electron-forge make --platform=win32 --arch=ia32"
+    "type-check": "tsc --pretty --noEmit"
   },
   "devDependencies": {
     "@electron-forge/cli": "^7.11.1",
