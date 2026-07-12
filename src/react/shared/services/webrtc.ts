@@ -7,6 +7,7 @@ import { toast } from 'react-toastify';
 export class WebRTC {
   private static _socket: Socket | null = null;
   private static _peerConnection: RTCPeerConnection | null = null;
+  private static _intervalId: NodeJS.Timeout | null = null;
 
   static connect(): boolean {
     try {
@@ -20,11 +21,7 @@ export class WebRTC {
         iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
       });
 
-      this._peerConnection.onicecandidate = e => {
-        if (e.candidate) {
-          this._socket?.emit('candidate', e.candidate);
-        }
-      };
+      this.createKeepAliveChannel();
 
       this._socket.on('answer', async data => {
         if (this._peerConnection) {
@@ -51,6 +48,11 @@ export class WebRTC {
 
   static disconnect() {
     try {
+      if (this._intervalId) {
+        clearInterval(this._intervalId);
+        this._intervalId = null;
+      }
+
       this._socket?.disconnect();
       this._socket?.close();
       this._socket = null;
@@ -97,6 +99,8 @@ export class WebRTC {
         params.encodings = [
           {
             maxBitrate: 20000000,
+            maxFramerate: 60,
+            scaleResolutionDownBy: 1,
           },
         ];
 
@@ -113,6 +117,32 @@ export class WebRTC {
       toast(ERRORS.somethingWentWrongWithReason(message), { type: 'error' });
 
       return false;
+    }
+  }
+  
+  private static createKeepAliveChannel() {
+    try {
+      if (!this._peerConnection) {
+        throw new Error('Peer connection is not established');
+      }
+      
+      const channel = this._peerConnection.createDataChannel('keepalive');
+
+      channel.onopen = () => {
+        this._intervalId = setInterval(() => {
+          if (channel.readyState === 'open') {
+            channel.send('ping');
+          }
+        }, 5000);
+      };
+
+      channel.onerror = (error) => {
+        console.log('Data channel error:', error);
+        toast(ERRORS.somethingWentWrongWithReason("Ошибка создания канала"), { type: 'error' });
+      };
+    } catch (error) {
+      const message = (error as Error).message;
+      toast(ERRORS.somethingWentWrongWithReason(message), { type: 'error' });
     }
   }
 }

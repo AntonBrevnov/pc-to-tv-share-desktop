@@ -24,17 +24,18 @@ export const MainScreen = () => {
 
   const handleApplySourceAndStartStreaming = async (sourceId: string) => {
     closeScreenSelector();
+    
+    const connectResult = WebRTC.connect();
+    if (!connectResult) {
+      return;
+    }
 
     const startStreamResult = await startStreaming(sourceId);
     if (!startStreamResult) {
+      WebRTC.disconnect();
       return;
     }
 
-    const connectResult = WebRTC.connect();
-    if (!connectResult) {
-      stopStreaming();
-      return;
-    }
 
     setIsStreamingEnabled(true);
   };

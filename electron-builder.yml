@@ -1,0 +1,19 @@
+appId: com.pctotvshare.app
+productName: PCtoTVShare
+
+directories:
+  output: dist
+
+asar: true
+
+win:
+  target:
+    - nsis
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: prompt
+  createStartMenuShortcut: true
+  shortcutName: PCtoTVShare
+  runAfterFinish: true
