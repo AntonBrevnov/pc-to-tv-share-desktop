@@ -7,28 +7,29 @@ export const useStreaming = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
-  const startStreaming = async () => {
+  const startStreaming = async (sourceId?: string) => {
     try {
-       streamRef.current = await navigator.mediaDevices.getDisplayMedia({
-         video: {
-           frameRate: {
-             ideal: 60,
-             max: 60,
-           },
-           width: {
-             ideal: 3840,
-           },
-           height: {
-             ideal: 2160,
-           },
-         },
-         audio: {
-           echoCancellation: false,
-           noiseSuppression: false,
-           autoGainControl: false,
-           channelCount: 2,
-         },
-       });
+      streamRef.current = await navigator.mediaDevices.getDisplayMedia({
+        video: {
+          deviceId: sourceId ? { exact: sourceId } : undefined,
+          frameRate: {
+            ideal: 60,
+            max: 60,
+          },
+          width: {
+            ideal: 3840,
+          },
+          height: {
+            ideal: 2160,
+          },
+        },
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+          channelCount: 2,
+        },
+      });
 
       if (videoRef.current) {
         videoRef.current.srcObject = streamRef.current;

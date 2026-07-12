@@ -1,6 +1,8 @@
 import { contextBridge, ipcRenderer } from 'electron';
+
 contextBridge.exposeInMainWorld('electronAPI', {
   getAppVersion: () => ipcRenderer.invoke('get-app-version'),
+  getDesktopSources: () => ipcRenderer.invoke("desktop:getSources"),
 });
 
 contextBridge.exposeInMainWorld('envParams', {

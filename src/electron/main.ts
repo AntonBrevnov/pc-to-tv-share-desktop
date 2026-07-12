@@ -1,4 +1,4 @@
-import { BrowserWindow, app, desktopCapturer, session } from 'electron';
+import { BrowserWindow, app, desktopCapturer, ipcMain, session } from 'electron';
 
 import { Server } from 'socket.io';
 import { initServer } from './server';
@@ -48,6 +48,25 @@ function initApplication() {
     },
     { useSystemPicker: true },
   );
+
+  ipcMain.handle('desktop:getSources', async () => {
+    const sources = await desktopCapturer.getSources({
+      types: ['screen', 'window'],
+      thumbnailSize: {
+        width: 320,
+        height: 180,
+      },
+      fetchWindowIcons: true,
+    });
+
+    return sources.map(source => ({
+      id: source.id,
+      name: source.name,
+      displayId: source.display_id,
+      thumbnail: source.thumbnail.toDataURL(),
+      appIcon: source.appIcon?.toDataURL() ?? null,
+    }));
+  });
 }
 
 function closeApp() {

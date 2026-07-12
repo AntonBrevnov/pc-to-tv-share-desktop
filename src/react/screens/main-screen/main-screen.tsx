@@ -1,17 +1,21 @@
+import { ScreenSelector, Streaming } from '@/modules';
+
 import { Buttons } from '@/shared/ui';
-import { Streaming } from '@/modules';
 import { WebRTC } from '@/shared/services/webrtc';
 import styles from './main-screen.module.scss';
 import { useState } from 'react';
+import { useToggle } from '@/shared/hooks';
 
 export const MainScreen = () => {
   const [isStreamingEnabled, setIsStreamingEnabled] = useState(false);
   const { videoRef, startStreaming, stopStreaming } = Streaming.useStreaming();
 
-  const handleStartStreaming = async () => {
+  const [isScreenSelectorOpened, _, openScreenSelector, closeScreenSelector] = useToggle(false);
+
+  const handleApplySourceAndStartStreaming = async (sourceId: string) => {
     if (!isStreamingEnabled) {
       if (WebRTC.connect()) {
-        await startStreaming();
+        await startStreaming(sourceId);
         setIsStreamingEnabled(true);
       }
     } else {
@@ -30,9 +34,16 @@ export const MainScreen = () => {
       <div className={styles.section}>
         <Buttons.DefaultButton
           text={isStreamingEnabled ? 'Остановить трансляцию' : 'Запустить трансляцию'}
-          onClick={handleStartStreaming}
+          onClick={openScreenSelector}
         />
       </div>
+
+      {isScreenSelectorOpened && (
+        <ScreenSelector.ScreenSelector
+          onApply={handleApplySourceAndStartStreaming}
+          onCancel={closeScreenSelector}
+        />
+      )}
     </div>
   );
 };
