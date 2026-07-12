@@ -4,3 +4,11 @@ export interface DeviceInfo {
   ip: string;
   port: string;
 }
+
+export interface DesktopSource {
+  id: string;
+  name: string;
+  displayId: string;
+  thumbnail: string;
+  appIcon: string | null;
+}

@@ -15,21 +15,6 @@ const config: ForgeConfig = {
     asar: true,
   },
   rebuildConfig: {},
-  makers: [
-    {
-      name: '@electron-forge/maker-squirrel',
-      config: {
-        name: 'PCtoTVShare',
-        title: 'PCtoTVShare',
-        exe: 'pc-to-tv-share.exe',
-        fixUpPaths: true,
-        skipUpdateIcon: true,
-      },
-    },
-    new MakerZIP({}, ['darwin']),
-    new MakerDeb({}),
-    new MakerRpm({}),
-  ],
   plugins: [
     {
       name: '@electron-forge/plugin-auto-unpack-natives',
@@ -44,7 +29,7 @@ const config: ForgeConfig = {
       [FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false,
       [FuseV1Options.EnableNodeCliInspectArguments]: false,
       [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: true,
-      [FuseV1Options.OnlyLoadAppFromAsar]: true,
+      [FuseV1Options.OnlyLoadAppFromAsar]: false,
     }),
     new WebpackPlugin({
       mainConfig,
