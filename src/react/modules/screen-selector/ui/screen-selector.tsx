@@ -2,6 +2,7 @@ import { Buttons } from '@/shared/ui';
 import { ScreenSelectorItem } from './screen-selector-item';
 import styles from './screen-selector.module.scss';
 import { useSourcesController } from '../features';
+import { ScreenSelectorList } from './screen-selector-list';
 
 interface ScreenSelectorProps {
   onApply: (sourceId: string) => void;
@@ -9,36 +10,36 @@ interface ScreenSelectorProps {
 }
 
 export const ScreenSelector = ({ onApply, onCancel }: ScreenSelectorProps) => {
-    const { isLoading, sources, selectedId, handleSelect } = useSourcesController();
+  const { isLoading, sources, selectedSourceId, selectedSourceName, handleSelectSource } =
+    useSourcesController();
 
   const handleApply = () => {
-    if (selectedId) {
-      onApply(selectedId);
+    if (selectedSourceId) {
+      onApply(selectedSourceId);
     }
   };
 
   return (
     <div className={styles.root}>
-      <div className={styles.container}>
-        <div className={styles.selector}>
-          <div className={styles.sources}>
-            {isLoading ? (
-              <h1 className={styles.loading}>Загрузка...</h1>
-            ) : (
-              sources.map(source => (
-                <ScreenSelectorItem
-                  key={source.id}
-                  source={source}
-                  isSelected={selectedId === source.id}
-                  onSelect={handleSelect}
-                />
-              ))
-            )}
-          </div>
+      <div className={styles.overlay}>
+        <div className={styles.container}>
+          <ScreenSelectorList
+            isLoading={isLoading}
+            selectedSourceId={selectedSourceId}
+            sources={sources}
+            onSelect={handleSelectSource}
+          />
 
           <div className={styles.footer}>
-            <Buttons.DefaultButton isDisabled={!selectedId} text="Применить" onClick={handleApply} />
-            <Buttons.DefaultButton text="Отмена" onClick={onCancel} />
+            <p className={styles.sourceName}>Выбранный источник: {selectedSourceName}</p>
+            <div className={styles.buttonsWrapper}>
+              <Buttons.DefaultButton
+                isDisabled={!selectedSourceId}
+                text="Применить"
+                onClick={handleApply}
+              />
+              <Buttons.DefaultButton text="Отмена" onClick={onCancel} />
+            </div>
           </div>
         </div>
       </div>

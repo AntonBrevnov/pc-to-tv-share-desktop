@@ -1,15 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { DesktopSource } from '@/shared/types/entities/device';
+import { SIGNS } from '@/shared/constants/common';
 import { toast } from 'react-toastify';
 
 export const useSourcesController = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [sources, setSources] = useState<DesktopSource[]>([]);
-  const [selectedId, setSelectedId] = useState<string>();
+  const [selectedSourceId, setSelectedSourceId] = useState<string>();
 
-  const handleSelect = (source: DesktopSource) => {
-    setSelectedId(source.id);
+  const selectedSourceName = useMemo(() => {
+    return sources.find(s => s.id === selectedSourceId)?.name ?? SIGNS.DASH;
+  }, [sources, selectedSourceId]);
+
+  const handleSelectSource = (sourceId: string) => {
+    setSelectedSourceId(sourceId);
   };
 
   useEffect(() => {
@@ -25,5 +30,5 @@ export const useSourcesController = () => {
       });
   }, []);
 
-  return { isLoading, sources, selectedId, handleSelect };
+  return { isLoading, sources, selectedSourceId, selectedSourceName, handleSelectSource };
 };

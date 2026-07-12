@@ -1,13 +1,18 @@
 .root {
-    flex: 1 1 calc(50% - 16px);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+
+    width: 250px;
+    border-radius: 8px;
     padding: 12px;
     
     border: 1px solid var(--color-grayscale30);
-    border-radius: 8px;
     background-color: var(--color-bg-backdrop);
-    color: var(--color-text-primary);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
     
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
     cursor: pointer;
 
     &:hover {
@@ -15,14 +20,24 @@
         border-color: var(--color-grayscale40);
     }
 
-    &--selected {
-        background-color: var(--color-bg-selected);
+    &.selected {
+        background-color: var(--color-secondary);
         border-color: var(--color-primary);
     }
 }
 
 .thumbnail {
     width: 100%;
-    height: 100%;
+    height: 141px;
     object-fit: cover;
+}
+
+.title {
+    @include body2;
+    color: var(--color-text-inverse);
+    text-align: center;
+
+    &.selected {
+        color: var(--color-text-primary);
+    }
 }
