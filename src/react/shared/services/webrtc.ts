@@ -7,7 +7,6 @@ import { toast } from 'react-toastify';
 export class WebRTC {
   private static _socket: Socket | null = null;
   private static _peerConnection: RTCPeerConnection | null = null;
-  private static _intervalId: NodeJS.Timeout | null = null;
 
   static connect(): boolean {
     try {
@@ -20,12 +19,6 @@ export class WebRTC {
       this._peerConnection = new RTCPeerConnection({
         iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
       });
-
-      const channel = this._peerConnection.createDataChannel('keepalive');
-
-      this._intervalId = setInterval(() => {
-        channel.send('ping');
-      }, 5000);
 
       this._peerConnection.onicecandidate = e => {
         if (e.candidate) {
@@ -58,11 +51,6 @@ export class WebRTC {
 
   static disconnect() {
     try {
-      if (this._intervalId) {
-        clearInterval(this._intervalId);
-        this._intervalId = null;
-      }
-
       this._socket?.disconnect();
       this._socket?.close();
       this._socket = null;

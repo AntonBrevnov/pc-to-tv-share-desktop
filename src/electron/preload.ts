@@ -2,7 +2,8 @@ import { contextBridge, ipcRenderer } from 'electron';
 
 contextBridge.exposeInMainWorld('electronAPI', {
   getAppVersion: () => ipcRenderer.invoke('get-app-version'),
-  getDesktopSources: () => ipcRenderer.invoke("desktop:getSources"),
+  getSources: () => ipcRenderer.invoke('desktop:getSources'),
+  setSource: async (sourceId?: string) => ipcRenderer.invoke('desktop:setSource', sourceId),
 });
 
 contextBridge.exposeInMainWorld('envParams', {
@@ -11,4 +12,3 @@ contextBridge.exposeInMainWorld('envParams', {
   WS_IP: process.env.WS_IP,
   WS_PORT: process.env.WS_PORT,
 });
-

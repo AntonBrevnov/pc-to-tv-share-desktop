@@ -19,7 +19,7 @@ export const useSourcesController = () => {
 
   useEffect(() => {
     window.electronAPI
-      .getDesktopSources()
+      .getSources()
       .then((response: DesktopSource[]) => {
         setSources(response);
         setIsLoading(false);

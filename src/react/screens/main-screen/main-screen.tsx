@@ -12,17 +12,31 @@ export const MainScreen = () => {
 
   const [isScreenSelectorOpened, _, openScreenSelector, closeScreenSelector] = useToggle(false);
 
-  const handleApplySourceAndStartStreaming = async (sourceId: string) => {
+  const handleStartOrStopStreaming = () => {
     if (!isStreamingEnabled) {
-      if (WebRTC.connect()) {
-        await startStreaming(sourceId);
-        setIsStreamingEnabled(true);
-      }
+      openScreenSelector();
     } else {
-      await stopStreaming();
+      stopStreaming();
       WebRTC.disconnect();
       setIsStreamingEnabled(false);
     }
+  };
+
+  const handleApplySourceAndStartStreaming = async (sourceId: string) => {
+    closeScreenSelector();
+
+    const startStreamResult = await startStreaming(sourceId);
+    if (!startStreamResult) {
+      return;
+    }
+
+    const connectResult = WebRTC.connect();
+    if (!connectResult) {
+      stopStreaming();
+      return;
+    }
+
+    setIsStreamingEnabled(true);
   };
 
   return (
@@ -34,7 +48,7 @@ export const MainScreen = () => {
       <div className={styles.section}>
         <Buttons.DefaultButton
           text={isStreamingEnabled ? 'Остановить трансляцию' : 'Запустить трансляцию'}
-          onClick={openScreenSelector}
+          onClick={handleStartOrStopStreaming}
         />
       </div>
 
@@ -47,4 +61,3 @@ export const MainScreen = () => {
     </div>
   );
 };
-

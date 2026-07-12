@@ -9,9 +9,10 @@ export const useStreaming = () => {
 
   const startStreaming = async (sourceId?: string) => {
     try {
+      await window.electronAPI.setSource(sourceId);
+
       streamRef.current = await navigator.mediaDevices.getDisplayMedia({
         video: {
-          deviceId: sourceId ? { exact: sourceId } : undefined,
           frameRate: {
             ideal: 60,
             max: 60,
@@ -38,9 +39,12 @@ export const useStreaming = () => {
       if (await WebRTC.send(streamRef.current)) {
         toast('Трансляция запущена', { type: 'info' });
       }
+
+      return true;
     } catch (error) {
       const message = (error as Error).message;
       toast(ERRORS.startStreamingError(message), { type: 'error' });
+      return false;
     }
   };
 
